@@ -71,9 +71,23 @@
                     <h3 class="box-title">Password</h3>
                 </div>
                 <div class="box-body">
+                    @if($user->root_admin && $user->id !== Auth::user()->id)
+                        <div class="alert alert-warning">
+                            <p><strong>Security Notice:</strong> You are changing another administrator's password. You must provide your current password to proceed.</p>
+                        </div>
+                    @endif
                     <div class="alert alert-success" style="display:none;margin-bottom:10px;" id="gen_pass"></div>
+                    @if($user->root_admin && $user->id !== Auth::user()->id)
+                        <div class="form-group">
+                            <label for="current_password" class="control-label">Your Current Password</label>
+                            <div>
+                                <input type="password" id="current_password" name="current_password" class="form-control form-autocomplete-stop" required>
+                                <p class="text-muted small">Required to change another administrator's password.</p>
+                            </div>
+                        </div>
+                    @endif
                     <div class="form-group no-margin-bottom">
-                        <label for="password" class="control-label">Password <span class="field-optional"></span></label>
+                        <label for="password" class="control-label">New Password <span class="field-optional"></span></label>
                         <div>
                             <input type="password" id="password" name="password" class="form-control form-autocomplete-stop">
                             <p class="text-muted small">Leave blank to keep this user's password the same. User will not receive any notification if password is changed.</p>

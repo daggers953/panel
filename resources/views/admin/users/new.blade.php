@@ -92,7 +92,17 @@
                     <div class="alert alert-info">
                         <p>Providing a user password is optional. New user emails prompt users to create a password the first time they login. If a password is provided here you will need to find a different method of providing it to the user.</p>
                     </div>
+                    <div id="admin_security_notice" class="alert alert-warning" style="display:none;">
+                        <p><strong>Security Notice:</strong> Creating an administrator account requires your current password for verification.</p>
+                    </div>
                     <div id="gen_pass" class=" alert alert-success" style="display:none;margin-bottom: 10px;"></div>
+                    <div id="current_password_group" class="form-group" style="display:none;">
+                        <label for="current_password" class="control-label">Your Current Password</label>
+                        <div>
+                            <input type="password" id="current_password" name="current_password" class="form-control" />
+                            <p class="text-muted small">Required when creating an administrator account.</p>
+                        </div>
+                    </div>
                     <div class="form-group">
                         <label for="pass" class="control-label">Password</label>
                         <div>
@@ -108,7 +118,8 @@
 
 @section('footer-scripts')
     @parent
-    <script>$("#gen_pass_bttn").click(function (event) {
+    <script>
+        $("#gen_pass_bttn").click(function (event) {
             event.preventDefault();
             $.ajax({
                 type: "GET",
@@ -123,6 +134,19 @@
                 }
             });
             return false;
+        });
+
+        // Show/hide current password field based on administrator selection
+        $('select[name="root_admin"]').on('change', function() {
+            if ($(this).val() == '1') {
+                $('#admin_security_notice').slideDown();
+                $('#current_password_group').slideDown();
+                $('#current_password').prop('required', true);
+            } else {
+                $('#admin_security_notice').slideUp();
+                $('#current_password_group').slideUp();
+                $('#current_password').prop('required', false);
+            }
         });
     </script>
 @endsection
